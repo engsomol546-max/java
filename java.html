@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Score Calculator</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #c5a3ff, #8ec5fc, #e0c3fc, #8ec5fc, #fbc2eb, #ffb199);
+            background-size: 200% 200%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            width: 400px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #111;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #1b4985;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 9px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input[type="number"]:focus {
+            border-color: #4c6ef5;
+        }
+
+        .btn-calc {
+            width: 100%;
+            padding: 12px;
+            background-color: #4d70ff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn-calc:hover {
+            background-color: #3b5bdb;
+        }
+
+        .result-box {
+            background-color: #e9ecef;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .result-item {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #1b4985;
+        }
+
+        .result-item:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Student Score Calculator</h2>
+        
+        <div class="form-group">
+            <label for="historyScore">ប្រវត្តិវិទ្យា:</label>
+            <input type="number" id="historyScore" placeholder="បញ្ចូលពិន្ទុ ប្រវត្តិ">
+        </div>
+
+        <div class="form-group">
+            <label for="geoScore">ភូមិវិទ្យា:</label>
+            <input type="number" id="geoScore" placeholder="បញ្ចូលពិន្ទុ ភូមិ">
+        </div>
+
+        <div class="form-group">
+            <label for="citizenScore">ពលរដ្ឋវិទ្យា:</label>
+            <input type="number" id="citizenScore" placeholder="បញ្ចូលពិន្ទុ ពលរដ្ឋ">
+        </div>
+
+        <div class="form-group">
+            <label for="khmerScore">ភាសាខ្មែរ:</label>
+            <input type="number" id="khmerScore" placeholder="បញ្ចូលពិន្ទុ ភាសាខ្មែរ">
+        </div>
+
+        <div class="form-group">
+            <label for="mathScore">គណិតវិទ្យា:</label>
+            <input type="number" id="mathScore" placeholder="បញ្ចូលពិន្ទុ គណិតវិទ្យា">
+        </div>
+
+        <div class="form-group">
+            <label for="physicsScore">រូបវិទ្យា:</label>
+            <input type="number" id="physicsScore" placeholder="បញ្ចូលពិន្ទុ រូបវិទ្យា">
+        </div>
+
+        <div class="form-group">
+            <label for="englishScore">អង់គ្លេស:</label>
+            <input type="number" id="englishScore" placeholder="បញ្ចូលពិន្ទុ អង់គ្លេស">
+        </div>
+
+        <button class="btn-calc" onclick="calculateScore()">Calculate</button>
+
+        <div class="result-box">
+            <div class="result-item">Total Score: <span id="totalScore">0</span></div>
+            <div class="result-item">Average: <span id="average">0.00</span></div>
+            <div class="result-item">Result: <span id="result">-</span></div>
+            <div class="result-item">Grade: <span id="grade">-</span></div>
+        </div>
+    </div>
+
+    <script>
+        function calculateScore() {
+            // ចាប់យកតម្លៃតាម ID នីមួយៗ
+            const history = parseFloat(document.getElementById('historyScore').value) || 0;
+            const geo = parseFloat(document.getElementById('geoScore').value) || 0;
+            const citizen = parseFloat(document.getElementById('citizenScore').value) || 0;
+            const khmer = parseFloat(document.getElementById('khmerScore').value) || 0;
+            const math = parseFloat(document.getElementById('mathScore').value) || 0;
+            const physics = parseFloat(document.getElementById('physicsScore').value) || 0;
+            const english = parseFloat(document.getElementById('englishScore').value) || 0;
+
+            // គណនាពិន្ទុសរុប និងមធ្យមភាគ (ចែកនឹង ៧ មុខវិជ្ជា)
+            const total = history + geo + citizen + khmer + math + physics + english;
+            const average = total / 7;
+
+            // កំណត់ លទ្ធផល (Result: Pass / Fail)
+            const result = average >= 50 ? 'Pass' : 'Fail';
+
+            // កំណត់ Grade (A, B, C, D, E, F)
+            let grade = 'F';
+            if (average >= 90) {
+                grade = 'A';
+            } else if (average >= 80) {
+                grade = 'B';
+            } else if (average >= 70) {
+                grade = 'C';
+            } else if (average >= 60) {
+                grade = 'D';
+            } else if (average >= 50) {
+                grade = 'E';
+            } else {
+                grade = 'F';
+            }
+
+            // បង្ហាញលទ្ធផលនៅលើអេក្រង់
+            document.getElementById('totalScore').innerText = total;
+            document.getElementById('average').innerText = average.toFixed(2);
+            document.getElementById('result').innerText = result;
+            document.getElementById('grade').innerText = grade;
+        }
+    </script>
+
+</body>
+</html>
